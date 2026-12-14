@@ -3,7 +3,7 @@ import { createCheckoutSession, PLANS } from '@/lib/stripe';
 
 export async function POST(request: Request) {
   try {
-    const origin = request.headers.get('origin') || process.env.NEXTAUTH_URL || 'https://saas-product.antideploy.com';
+    const origin = request.headers.get('origin') || process.env.NEXTAUTH_URL || 'https://meetingdebt-weld.vercel.app';
     const body = await request.json();
     const { planId, returnUrl = origin } = body;
     const plan = planId === 'team' ? PLANS.team : PLANS.manager;

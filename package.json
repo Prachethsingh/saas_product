@@ -6,8 +6,7 @@
     "dev": "next dev",
     "build": "next build",
     "start": "next start",
-    "lint": "next lint",
-    "deploy:antideploy": "node scripts/deploy-antideploy.mjs"
+    "lint": "next lint"
   },
   "dependencies": {
     "@slack/bolt": "^3.21.4",

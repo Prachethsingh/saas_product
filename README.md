@@ -1,9 +1,9 @@
 # MeetingDebt — Zombie-Meeting Score & Calendar Auditor
 
-[![Live Demo](https://img.shields.io/badge/Live%20Demo-saas--product.antideploy.com-emerald?style=for-the-badge&logo=vercel)](https://saas-product.antideploy.com)
+[![Live Demo](https://img.shields.io/badge/Live%20Demo-meetingdebt--weld.vercel.app-emerald?style=for-the-badge&logo=vercel)](https://meetingdebt-weld.vercel.app)
 [![GitHub Repo](https://img.shields.io/badge/GitHub-Prachethsingh%2Fsaas__product-blue?style=for-the-badge&logo=github)](https://github.com/Prachethsingh/saas_product)
 [![Next.js 14](https://img.shields.io/badge/Next.js-14.2-black?style=for-the-badge&logo=next.js)](https://nextjs.org/)
-[![Deployment](https://img.shields.io/badge/Deploy-Antideploy-6366f1?style=for-the-badge)](https://antideploy.com)
+[![Deployment](https://img.shields.io/badge/Deploy-Vercel-000000?style=for-the-badge&logo=vercel)](https://vercel.com)
 
 > **B2B SaaS tool for Engineering Managers & Ops Leads.** Connects read-only to Google Calendar, analyzes attendance decay, detects stale agendas, scores recurring meetings (0–100), and auto-drafts data-backed Slack messages to kill, shorten, or async-ize them.
 
@@ -11,13 +11,8 @@
 
 ## 🌐 Live Production Deployment
 
-- **Live URL**: [https://saas-product.antideploy.com](https://saas-product.antideploy.com)
-- **Deployment Dashboard**: [Antideploy Console](https://antideploy.com/app/cee70017-5498-4fd1-9ad7-fd238e45f509)
-- **Deploy Command**:
-  ```bash
-  npm run deploy:antideploy
-  ```
-  Antideploy automatically detects the Next.js runtime, builds the container, and provisions database variables (`DATABASE_URL`).
+- **Live URL**: [https://meetingdebt-weld.vercel.app](https://meetingdebt-weld.vercel.app)
+- **Hosting**: Vercel (Hobby plan), auto-deploys from the `main` branch of this repo — every push to `main` ships a new production build.
 
 ---
 
@@ -59,12 +54,12 @@ All sub-scores are normalized between $0.00$ and $1.00$ before weighting:
 
 - **Frontend**: Next.js 14 (App Router) + Tailwind CSS + Lucide Icons + Apple San Francisco Typography + Golden Ratio Grid
 - **Backend**: Next.js 14 API Route Handlers (`/api/calendar/sync`, `/api/cron/rescore`, `/api/slack/draft`, `/api/stripe/checkout`, `/api/stripe/webhook`)
-- **Hosting & CI/CD**: [Antideploy](https://antideploy.com) (Containerized Node.js runtime)
-- **Database**: Antideploy Built-in PostgreSQL 17 (Auto-provisioned via `DATABASE_URL`, connection pooled via `pg`, auto-migrated schema)
+- **Hosting & CI/CD**: [Vercel](https://vercel.com) (auto-deploy from `main`)
+- **Database**: PostgreSQL via `DATABASE_URL` when configured (connection pooled via `pg`, auto-migrated schema); the live demo runs on the built-in demo dataset with no external database
 - **Authentication**: `next-auth` (`^4.24.11`) dependency with Google OAuth provider (`calendar.readonly` scope, JWT offline refresh)
 - **Payments**: `stripe` (`^17.6.0`) dependency with Stripe Checkout & Webhook listeners (`$15/seat/mo` Manager Pro, `$299/mo` Flat Org Tier)
 - **Scoring Engine**: `lib/scoring.ts`
-- **Nightly Worker**: Antideploy Scheduled Tasks (`jobs/rescore.ts`)
+- **Nightly Worker**: Scheduled rescoring job (`jobs/rescore.ts`, `/api/cron/rescore`)
 - **Slack Messaging**: Slack App + Bolt SDK / Webhooks (`lib/slack.ts`)
 
 ---
@@ -73,7 +68,6 @@ All sub-scores are normalized between $0.00$ and $1.00$ before weighting:
 
 ```
 saas_product/
-├── .antideploy.json                   # Antideploy application configuration
 ├── app/
 │   ├── api/
 │   │   ├── auth/[...nextauth]/route.ts# Google OAuth login handler
@@ -111,15 +105,13 @@ saas_product/
 │   ├── auth.ts                        # NextAuth Google provider setup
 │   ├── db.ts                          # Client-safe models & initial demo dataset
 │   ├── google-calendar.ts             # Google Calendar API event parser & token refresh
-│   ├── postgres.ts                    # Antideploy PostgreSQL pool, auto-migration & queries
+│   ├── postgres.ts                    # PostgreSQL pool, auto-migration & queries
 │   ├── scoring.ts                     # Mathematical zombie score formula
 │   ├── server-db.ts                   # Unified database coordinator
 │   ├── slack.ts                       # Bolt SDK & Slack Block Kit auto-draft generator
 │   └── stripe.ts                      # Stripe SDK, pricing plans & checkout
 ├── migrations/
-│   └── 001_initial_schema.sql         # Antideploy Postgres migration
-├── scripts/
-│   └── deploy-antideploy.mjs          # Standalone Antideploy packaging & deploy pipeline
+│   └── 001_initial_schema.sql         # Postgres migration
 ├── tests/
 │   └── white-liquid-ui.spec.js        # Playwright visual & interactive test suite
 ├── .env.local.example                 # Environment configuration template
